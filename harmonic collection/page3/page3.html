@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Strawberry Matcha</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="strawberry-matcha.css">
+</head>
+<body>
+
+    <audio id="bgMusic" src="strawberrymatcha.mp3" autoplay loop></audio>
+
+    <button onclick="location.reload();" class="page-refresh">Refresh!</button>
+    <a href="../homepage/homepage.html" class="order-again">Order Again</a>
+
+  <div class="matcha-page" id="matchaPage">
+    <h1 class="title"></h1>
+    <p class="hint"></p>
+  </div>
+
+  <script>
+    const page = document.getElementById('matchaPage');
+    let holdTimer = null;
+    let isHolding = false;
+
+    function startHold(e) {
+      e.preventDefault();
+      if (page.classList.contains('steeped')) return;
+
+      isHolding = true;
+      page.classList.add('swirl');
+
+      holdTimer = setTimeout(() => {
+        page.classList.remove('swirl');
+        page.classList.add('steeped');
+        isHolding = false;
+        holdTimer = null;
+      }, 2500);
+    }
+
+    function endHold() {
+      if (!isHolding || page.classList.contains('steeped')) return;
+
+      isHolding = false;
+      clearTimeout(holdTimer);
+      holdTimer = null;
+
+      page.classList.remove('swirl');
+    }
+
+ 
+    page.addEventListener('mousedown', startHold);
+    window.addEventListener('mouseup', endHold);
+
+
+    page.addEventListener('touchstart', startHold, { passive: false });
+    window.addEventListener('touchend', endHold);
+  </script>
+
+</body>
+</html>

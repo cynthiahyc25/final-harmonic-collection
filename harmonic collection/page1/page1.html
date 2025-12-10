@@ -1,0 +1,148 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mango Strawberry Slushie</title>
+    <link rel="stylesheet" href="slushi.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bitter&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bitter:ital@1&display=swap" rel="stylesheet">
+
+  </head>
+
+<body>
+    <button onclick="location.reload();" class="page-refresh">Refresh!</button>
+ <a href="/Users/cynthiacheung/Desktop/harmonic collection/homepage/index.html" class="order-again">Order Again</a>
+
+
+
+    
+
+    
+  <p class="shape">
+
+  <span onmouseenter="myFunction(this)" style="top: 15vh; left: 80vw;">
+    <img src="slushie/ice.svg" width="50" alt="ice">
+  </span>
+
+  <span onmouseenter="myFunction(this)" style="top: 80vh; left: 22vw;">
+    <img src="slushie/ice.svg" width="60" alt="ice">
+  </span>
+
+  <span onmouseenter="myFunction(this)" style="top: 63vh; left: 60vw;">
+    <img src="slushie/bubble.svg" width="50" alt="bubble">
+  </span>
+
+  <span onmouseenter="myFunction(this)" style="top: 50vh; left: 78vw;">
+    <img src="slushie/bubble.svg" width="40" alt="bubble">
+  </span>
+
+  <span onmouseenter="myFunction(this)" style="top: 10vh; left: 62vw;">
+    <img src="slushie/strawberry.svg" width="80" alt="strawberry">
+  </span>
+
+  <span onmouseenter="myFunction(this)" style="top: 10vh; left: 6vw;">
+    <img src="slushie/strawberry.svg" width="90" alt="strawberry">
+  </span>
+
+  <span onmouseenter="myFunction(this)" style="top: 58vh; left: 20vw;">
+    <img src="slushie/strawberry.svg" width="80" alt="strawberry">
+  </span>
+
+  <span onmouseenter="myFunction(this)" style="top: 78vh; left: 80vw;">
+    <img src="slushie/strawberry.svg" width="70" alt="strawberry">
+  </span>
+
+  <span onmouseenter="myFunction(this)" style="top: 45vh; left: 85vw;">
+    <img src="slushie/ice.svg" width="60" alt="ice cube">
+  </span>
+
+  <span onmouseenter="myFunction(this)" style="top: 63vh; left: 70vw;">
+    <img src="slushie/ice.svg" width="55" alt="ice cube">
+  </span>
+
+  <span onmouseenter="myFunction(this)" style="top: 45vh; left: 65vw;">
+    <img src="slushie/ice.svg" width="50" alt="ice cube">
+  </span>
+
+  <span onmouseenter="myFunction(this)" style="top: 85vh; left: 30vw;">
+    <img src="slushie/mango.svg" width="110" alt="mango">
+  </span>
+
+  <span onmouseenter="myFunction(this)" style="top: 20vh; left: 40vw;">
+    <img src="slushie/mango.svg" width="150" alt="mango">
+  </span>
+
+  <span onmouseenter="myFunction(this)" style="top: 32vh; left: 55vw;">
+    <img src="slushie/mango.svg" width="90" alt="mango">
+  </span>
+
+  <span onmouseenter="myFunction(this)" style="top: 70vh; left: 12vw;">
+    <img src="slushie/mango.svg" width="120" alt="mango">
+  </span>
+
+  <span onmouseenter="myFunction(this)" style="top: 40vh; left: 28vw;">
+    <img src="slushie/mango.svg" width="95" alt="mango">
+  </span>
+
+</p>
+
+    
+    </div>
+
+     <script>
+
+		var index = 0;
+        var allMyElements = document.querySelectorAll('.new-element');
+        
+		function changeTextInOrder(element) {
+			element.innerText = textOptions[index];
+
+			index = index + 1;
+			if (index == textOptions.length+1) {
+                
+                element.style.display = "none";
+                appearAllElements();
+			}
+		}
+
+        function appearAllElements() {
+        for (let element of allMyElements) {
+            element.style.display = "block";
+        }
+    }
+
+
+		function changeTextRandomly(element) {
+			var randomIndex = Math.floor(Math.random()*textOptions.length);
+
+			element.innerText = textOptions[randomIndex];
+		}
+
+        function myFunction(element) {
+            // Generate random position
+            var maxX = window.innerWidth - element.offsetWidth;
+            var maxY = window.innerHeight - element.offsetHeight;
+
+            var newX = Math.floor(Math.random() * maxX);
+            var newY = Math.floor(Math.random() * maxY);
+
+            element.style.left = newX + 'px';
+            element.style.top = newY + 'px';
+
+            var rotateIndex = Math.floor(Math.random() * 360);
+            element.style.transform = 'rotate('+ rotateIndex +'deg)'
+}
+
+</script>
+
+
+
+
+</body>
+</html>

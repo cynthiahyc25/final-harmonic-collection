@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cinnamon Sugar Plum Tea – Harmonic Café</title>
+  <link rel="stylesheet" href="cinnamon-plum.css">
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <a href="../homepage/homepage.html" class="order-again">Order Again</a>
+
+  <audio id="music" src="Sugarplum Elegy.mp3"></audio>
+
+  <div class="page">
+
+    <div class="orbit orbit1">
+      <div class="plum-dot plum-toggle"></div>
+    </div>
+
+    <div class="orbit orbit2">
+      <div class="plum-dot"></div>
+    </div>
+
+    <div class="orbit orbit3">
+      <div class="plum-dot"></div>
+    </div>
+
+  </div>
+
+  <script>
+    const audio = document.getElementById("music");
+    const plumToggle = document.querySelector(".plum-toggle");
+    let isPlaying = false;
+
+    plumToggle.addEventListener("click", () => {
+      if (!isPlaying) {
+        audio.play();
+        isPlaying = true;
+        plumToggle.classList.add("playing");  
+      } else {
+        audio.pause();
+        audio.currentTime = 0;
+        isPlaying = false;
+        plumToggle.classList.remove("playing");
+      }
+    });
+  </script>
+
+</body>
+</html>

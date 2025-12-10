@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pumpkin Spice Latte – Harmonic Café</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="pumpkin.css">
+</head>
+<body>
+
+  <a href="../homepage/homepage.html" class="order-again">Order Again</a>
+
+    <audio id="bgMusic" src="High and Dry.mp3" autoplay loop></audio>
+
+  <div class="pumpkin-page" id="pumpkinPage">
+    <p class="subtitle">click</p>
+
+    <div class="cup-wrap">
+      <div class="cup-shadow"></div>
+      <div class="cup">
+        <div class="foam"></div>
+        <div class="spice-dust"></div>
+      </div>
+      <div class="handle"></div>
+    </div>
+  </div>
+
+  <script>
+    const pumpkinPage = document.getElementById('pumpkinPage');
+
+    function createSpice(x, y) {
+      const dot = document.createElement('div');
+      dot.className = 'spice';
+
+      const size = 4 + Math.random() * 6; 
+      dot.style.width = size + 'px';
+      dot.style.height = size + 'px';
+
+      dot.style.left = x + 'px';
+      dot.style.top = y + 'px';
+
+      const colors = ['#f9b15c', '#d97a3d', '#a34a24', '#fcd188'];
+      dot.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+
+      pumpkinPage.appendChild(dot);
+
+      setTimeout(() => {
+        dot.remove();
+      }, 2200);
+    }
+
+    function handleClick(e) {
+      createSpice(e.clientX, e.clientY);
+    }
+
+    function handleTouch(e) {
+      const t = e.touches[0];
+      createSpice(t.clientX, t.clientY);
+    }
+
+    pumpkinPage.addEventListener('click', handleClick);
+    pumpkinPage.addEventListener('touchstart', handleTouch, { passive: true });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,83 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  font-family: 'Bitter', serif;
+  overflow: hidden;
+  background-color: #DCE4B8; /* NEW background */
+}
+
+.tea-page {
+  position: fixed;
+  inset: 0;
+  background-color: #DCE4B8; /* make sure full area is covered */
+}
+
+/* Title + subtitle */
+.title {
+  position: absolute;
+  top: 10vh;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 3rem;
+  letter-spacing: 0.08em;
+  color: #4a4a32;
+}
+
+.subtitle {
+  position: absolute;
+  top: 18vh;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: #6a6a4a;
+}
+
+.home-button {
+    position: fixed;
+    bottom: 2vh;  
+    right: 4vw;  
+    z-index: 9999999999;
+    font-size: 20px;
+    font-family: 'Bitter', serif;
+    padding: 10px 20px;
+    border-radius: 50px;
+    border: none;
+    background-color: #f18639;
+    color: white;
+    text-decoration: none;
+}
+
+/* Bloom animation for your PNG */
+.flower {
+  position: absolute;
+  transform: translate(-50%, -50%) scale(0) rotate(var(--rotation, 0deg));
+  opacity: 0;
+  pointer-events: none;
+  animation: bloom 1.6s ease-out forwards;
+  filter: drop-shadow(0 3px 6px rgba(0,0,0,0.25));
+}
+
+@keyframes bloom {
+  0% {
+    transform: translate(-50%, -50%) scale(0) rotate(var(--rotation));
+    opacity: 0;
+  }
+  30% {
+    transform: translate(-50%, -50%) scale(1.1) rotate(var(--rotation));
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(0.6) rotate(var(--rotation));
+    opacity: 0;
+  }
+}

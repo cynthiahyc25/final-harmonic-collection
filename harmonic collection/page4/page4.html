@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Osmanthus Oolong</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="osmanthus-oolong.css">
+</head>
+<body>
+
+  <a href="../homepage/homepage.html" class="home-button">Order Again</a>
+  
+      <audio id="bgMusic" src="petalsonthemoon.mp3" autoplay loop></audio>
+
+  <div class="tea-page" id="teaPage">
+    <p class="subtitle"></p>
+  </div>
+
+  <script>
+    const teaPage = document.getElementById('teaPage');
+
+    let lastTime = 0;
+    const spawnDelay = 70; 
+
+    function createFlower(x, y) {
+      const flower = document.createElement('img');
+      flower.src = "flower.png";  
+      flower.className = "flower";
+
+      const size = 40 + Math.random() * 30; 
+      flower.style.width = size + "px";
+
+      flower.style.left = x + "px";
+      flower.style.top = y + "px";
+
+      flower.style.setProperty('--rotation', Math.floor(Math.random() * 360) + "deg");
+
+      teaPage.appendChild(flower);
+
+      setTimeout(() => flower.remove(), 1800);
+    }
+
+    function handlePointerMove(x, y) {
+      const now = Date.now();
+      if (now - lastTime < spawnDelay) return;
+      lastTime = now;
+
+      createFlower(x, y);
+    }
+
+    teaPage.addEventListener("mousemove", e => {
+      handlePointerMove(e.clientX, e.clientY);
+    });
+
+    teaPage.addEventListener("touchmove", e => {
+      const t = e.touches[0];
+      handlePointerMove(t.clientX, t.clientY);
+    }, { passive: true });
+  </script>
+
+</body>
+</html>

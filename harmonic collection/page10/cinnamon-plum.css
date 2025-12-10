@@ -1,0 +1,102 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  font-family: 'Bitter', serif;
+  background: rgb(255, 233, 147);
+  overflow: hidden;
+}
+
+.order-again {
+  position: fixed;
+  bottom: 2vh;  
+  right: 4vw;  
+  z-index: 9999999999;
+  font-size: 20px;
+  font-family: 'Bitter', serif;
+  padding: 10px 20px;
+  border-radius: 50px;
+  border: none;
+  background-color: #5a143d;
+  color: white;
+  text-decoration: none;
+}
+
+.page {
+  width: 100vw;
+  height: 100vh;
+  position: relative;
+}
+
+.orbit {
+  position: absolute;
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  transform-origin: center center;
+  pointer-events: none;
+}
+
+
+.orbit1 {
+  width: 320px;
+  height: 320px;
+  margin-top: -160px;
+  margin-left: -160px;
+  animation: spin 18s linear infinite;
+}
+
+.orbit2 {
+  width: 420px;
+  height: 420px;
+  margin-top: -210px;
+  margin-left: -210px;
+  animation: spin 26s linear infinite reverse;
+}
+
+.orbit3 {
+  width: 230px;
+  height: 230px;
+  margin-top: -115px;
+  margin-left: -115px;
+  animation: spin 14s linear infinite;
+}
+
+.plum-dot {
+  position: absolute;
+  width: 52px;  
+  height: 52px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 20%, #ffd3f0 0%, #b94a8f 60%, #5a143d 100%);
+  box-shadow: 0 0 18px rgba(185, 74, 143, 0.7);
+  top: 50%;
+  left: 100%;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.plum-dot:hover {
+  transform: translate(-50%, -50%) scale(1.2);
+  box-shadow: 0 0 26px rgba(255, 203, 240, 1);
+}
+
+.plum-toggle.playing {
+  box-shadow: 0 0 20px 8px rgba(255, 150, 200, 0.6);
+  transform: scale(1.15);
+  transition: all 0.3s ease;
+}
+
+
+@keyframes spin {
+  0%   { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}

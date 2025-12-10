@@ -1,0 +1,134 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Bitter', serif;
+  overflow: hidden;
+  background: #ffd9b5;
+}
+
+.scene {
+  position: fixed;
+  inset: 0;
+  display: block;
+  background:#fdf181;
+}
+
+.scene-blur {
+  filter: blur(10px);
+  transform: scale(1.02);
+}
+
+.scene-sharp {
+  pointer-events: none;
+  clip-path: circle(0px at 50% 50%);
+  transition: clip-path 0.1s ease-out;
+}
+
+.home-button {
+  position: fixed;
+    bottom: 2vh;  
+    right: 4vw;  
+  z-index: 1000;
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: #ff9f80;
+  color: #552012;
+  text-decoration: none;
+  font-size: 16px;
+  border: none;
+  box-shadow: 0 3px 6px rgba(0,0,0,0.15);
+}
+
+.title {
+  position: absolute;
+  top: 8vh;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 3rem;
+  color: #5b2d1b;
+  text-shadow: 0 3px 6px rgba(0,0,0,0.1);
+}
+
+.cup {
+  position: absolute;
+  bottom: 10vh;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 260px;
+  height: 130px;
+  background: #ffeede;
+  border-radius: 0 0 130px 130px;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+}
+
+.tea {
+  position: absolute;
+  bottom: calc(10vh + 70px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: 230px;
+  height: 55px;
+  background: #ffb36c;
+  border-radius: 90px 90px 40px 40px;
+}
+
+.peach {
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  background: radial-gradient(circle at 30% 30%, #ffe5ba 0, #ff8f76 40%, #ec5f55 100%);
+  border-radius: 50% 45% 50% 50%;
+  box-shadow: 0 6px 10px rgba(0,0,0,0.2);
+}
+
+.peach-left {
+  bottom: 22vh;
+  left: 18vw;
+}
+
+.peach-right {
+  bottom: 30vh;
+  right: 15vw;
+}
+
+.leaf {
+  position: absolute;
+  width: 70px;
+  height: 32px;
+  background: #6fbf6b;
+  border-radius: 90px 0 90px 0;
+}
+
+.leaf-1 {
+  bottom: 30vh;
+  left: 23vw;
+  transform: rotate(-25deg);
+}
+
+.leaf-2 {
+  bottom: 39vh;
+  right: 17vw;
+  transform: rotate(10deg);
+}
+
+.leaf-3 {
+  bottom: 26vh;
+  right: 20vw;
+  transform: rotate(-20deg);
+}
+
+.bubble {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.b1 { bottom: 26vh; left: 48vw; }
+.b2 { bottom: 31vh; left: 52vw; }
+.b3 { bottom: 36vh; left: 50vw; }

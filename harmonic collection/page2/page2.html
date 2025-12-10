@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Peach Tea</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="peach-tea.css">
+</head>
+<body>
+
+  <audio id="music" src="peachjam.mp3"></audio>
+
+  <a href="../homepage/homepage.html" class="home-button">Order Again</a>
+
+  <div class="scene scene-blur">
+
+    <div class="cup"></div>
+    <div class="tea"></div>
+
+    <div class="peach peach-left"></div>
+    <div class="peach peach-right"></div>
+
+    <div class="leaf leaf-1"></div>
+    <div class="leaf leaf-2"></div>
+    <div class="leaf leaf-3"></div>
+
+    <div class="bubble b1"></div>
+    <div class="bubble b2"></div>
+    <div class="bubble b3"></div>
+  </div>
+
+  <div class="scene scene-sharp">
+    <h1 class="title">Peach Tea</h1>
+
+    <div class="cup"></div>
+    <div class="tea"></div>
+
+    <div class="peach peach-left"></div>
+    <div class="peach peach-right"></div>
+
+    <div class="leaf leaf-1"></div>
+    <div class="leaf leaf-2"></div>
+    <div class="leaf leaf-3"></div>
+
+    <div class="bubble b1"></div>
+    <div class="bubble b2"></div>
+    <div class="bubble b3"></div>
+  </div>
+
+  <script>
+
+    const sharpScene = document.querySelector('.scene-sharp');
+
+    window.addEventListener('mousemove', (e) => {
+      const x = e.clientX;
+      const y = e.clientY;
+      sharpScene.style.clipPath = `circle(110px at ${x}px ${y}px)`;
+    });
+
+    window.addEventListener('touchmove', (e) => {
+      const touch = e.touches[0];
+      const x = touch.clientX;
+      const y = touch.clientY;
+      sharpScene.style.clipPath = `circle(110px at ${x}px ${y}px)`;
+    }, { passive: true });
+  </script>
+
+  <script>
+  function addMusicToggle(toggleId, audioId) {
+    const toggle = document.getElementById(toggleId);
+    const audio = document.getElementById(audioId);
+
+    let isPlaying = false;
+
+    toggle.addEventListener("click", () => {
+      if (!isPlaying) {
+        audio.play();
+        toggle.textContent = "click to pause music";
+        isPlaying = true;
+      } else {
+        audio.pause();
+        audio.currentTime = 0;
+        toggle.textContent = "click to play music";
+        isPlaying = false;
+      }
+    });
+  }
+
+  addMusicToggle("music-toggle", "music");
+</script>
+
+
+</body>
+</html>
